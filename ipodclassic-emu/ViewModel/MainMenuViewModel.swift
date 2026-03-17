@@ -20,4 +20,26 @@ class MainMenuViewModel: ObservableObject {
             print("FOCUSED ITEM: \(focusedItem)")
         }
     }
+    
+    func getSelection() -> Screen {
+        switch focusedItem {
+        case 6:
+            return .settings
+        default:
+            return .settings
+        }
+    }
+    
+    
+}
+
+enum Selection: Hashable {
+    case music
+    case videos
+    case photos
+    case podcasts
+    case extras
+    case settings
+    case shuffleSongs
+    case nowPlaying
 }

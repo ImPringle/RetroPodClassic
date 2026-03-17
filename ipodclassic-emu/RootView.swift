@@ -7,20 +7,13 @@
 
 import SwiftUI
 
-struct BackgroundView: View {
-    @State var sliderValue: Float = 50.0
-    @State var selectedItem: Int = 0
-
+struct RootView: View {
     var body: some View {
         VStack {
             Spacer()
-            
             ScreenView()
-            
             Spacer()
-            
             ControllerView()
-
             Spacer()
         }
         .padding()

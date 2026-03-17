@@ -10,6 +10,7 @@ import SwiftUI
 struct MainMenuView: View {
     @StateObject var vm: MainMenuViewModel = MainMenuViewModel()
     @EnvironmentObject var input: InputManager
+    @EnvironmentObject var nav: NavigationManager
     
     var body: some View {
         HStack(spacing: 0) {
@@ -26,21 +27,28 @@ struct MainMenuView: View {
                 .padding(.horizontal, 5)
                 .padding(.vertical, 2)
                 .background(LinearGradient(colors: [.defaultSkinGradTop, .defaultSkinGradBot], startPoint: .top, endPoint: .bottom))
-                
-                VStack(spacing: 0) {
-                    MenuItem(title: "Music", isFocused: vm.focusedItem == 0)
-                    MenuItem(title: "Videos", isFocused: vm.focusedItem == 1)
-                    MenuItem(title: "Photos", isFocused: vm.focusedItem == 2)
-                    MenuItem(title: "Podcasts", isFocused: vm.focusedItem == 3)
-                    MenuItem(title: "Extras", isFocused: vm.focusedItem == 4)
-                    MenuItem(title: "Settings", isFocused: vm.focusedItem == 5)
-                    MenuItem(title: "Shuffle Songs", isFocused: vm.focusedItem == 6)
-                    MenuItem(title: "Now Playing", isFocused: vm.focusedItem == 7)
-                    Spacer()
-                }
-                .frame(maxHeight: .infinity)
+       
+                ScrollViewReader { proxy in
+                    ScrollView(.vertical, showsIndicators: false) {
+                            MenuItem(title: "Music", isFocused: vm.focusedItem == 0).id(0)
+                            MenuItem(title: "Videos", isFocused: vm.focusedItem == 1).id(1)
+                            MenuItem(title: "Photos", isFocused: vm.focusedItem == 2).id(2)
+                            MenuItem(title: "Podcasts", isFocused: vm.focusedItem == 3).id(3)
+                            MenuItem(title: "Extras", isFocused: vm.focusedItem == 4).id(4)
+                            MenuItem(title: "Settings", isFocused: vm.focusedItem == 5).id(5)
+                            MenuItem(title: "Shuffle Songs", isFocused: vm.focusedItem == 6).id(6)
+                            MenuItem(title: "Now Playing", isFocused: vm.focusedItem == 7).id(7)
+                    }
+                    .onChange(of: vm.focusedItem) { oldValue, newValue in
+                        withAnimation(.easeInOut(duration: 0.05)) {
+                            // newValue contains list item id to scroll
+                            proxy.scrollTo(newValue)
+                        }
+                    }
+                }          
             }
             .frame(maxWidth: .infinity)
+            .background(.white)
             VStack {
                 switch (vm.focusedItem) {
                 case 0:
@@ -93,8 +101,12 @@ struct MainMenuView: View {
             )
             
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .onChange(of: input.wheelStep) { oldVal, newVal in
             vm.handleInput(oldVal, newVal)
+        }
+        .onChange(of: input.isCenterPressed) {
+            nav.push(vm.getSelection())
         }
          
     }

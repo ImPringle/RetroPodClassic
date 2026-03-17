@@ -8,19 +8,18 @@
 import SwiftUI
 
 struct ScreenView: View {
+    
+    
     var body: some View {
         ZStack {
             Rectangle()
                 .fill(.screenFrame)
                 .clipShape(RoundedRectangle(cornerSize: CGSize(width: 6, height: 6)))
-            Rectangle()
-                .fill(.white)
+            RouterView()
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .padding(5)
-//            CounterView()
-            MainMenuView()
-                .padding(5)
-            
         }
         .aspectRatio(4/3, contentMode: .fit)
+        .clipped()
     }
 }

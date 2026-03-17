@@ -11,11 +11,13 @@ import SwiftUI
 struct ipodclassic_emuApp: App {
     
     @StateObject var input = InputManager()
+    @StateObject var navigation = NavigationManager()
     
     var body: some Scene {
         WindowGroup {
-            BackgroundView()
+            RootView()
                 .environmentObject(input)
+                .environmentObject(navigation)
         }
     }
 }

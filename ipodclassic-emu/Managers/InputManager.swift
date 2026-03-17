@@ -35,7 +35,7 @@ class InputManager: ObservableObject {
     
     // updaters
     func onDragWheel(_ value: DragGesture.Value) {
-        screenCoords = toCenteredCoord(value.location, center!)
+        screenCoords = toScreenCoords(value.location, center!)
         if let last = lastLocation {
             let angle = getSignedAngle(last, screenCoords!)
             
